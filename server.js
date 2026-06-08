@@ -15,12 +15,11 @@ function lcm(a, b) {
     return Math.abs(a * b) / gcd(a, b);
 }
 
-app.get('/valuznnicartem_gmail_com', (req, res) => {
+app.get('/app/valuznnicartem_gmail_com', (req, res) => {
+    res.set('Content-Type', 'text/plain');
+    
     let x = req.query.x;
     let y = req.query.y;
-    
-    // ПРИНУДИТЕЛЬНО устанавливаем Content-Type
-    res.set('Content-Type', 'text/plain');
     
     const isValidNatural = (n) => {
         const num = Number(n);
