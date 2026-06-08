@@ -3,34 +3,35 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 function gcd(a, b) {
-    while (b !== 0) {
-        const temp = b;
+    while (b !== 0n) {
+        const t = b;
         b = a % b;
-        a = temp;
+        a = t;
     }
     return a;
 }
 
 function lcm(a, b) {
-    return Math.abs(a * b) / gcd(a, b);
+    return (a / gcd(a, b)) * b;
 }
 
 app.get('/app/valuznnicartem_gmail_com', (req, res) => {
     res.set('Content-Type', 'text/plain');
-    
-    let x = req.query.x;
-    let y = req.query.y;
-    
-    const isValidNatural = (n) => {
-        const num = Number(n);
-        return Number.isInteger(num) && num > 0 && !isNaN(num);
-    };
-    
+
+    const x = req.query.x;
+    const y = req.query.y;
+
+    const isValidNatural = (n) => /^[1-9]\d*$/.test(n);
+
     if (!isValidNatural(x) || !isValidNatural(y)) {
         return res.send('NaN');
     }
-    
-    const result = lcm(parseInt(x), parseInt(y));
+
+    const a = BigInt(x);
+    const b = BigInt(y);
+
+    const result = lcm(a, b);
+
     res.send(result.toString());
 });
 
