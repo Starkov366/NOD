@@ -19,6 +19,9 @@ app.get('/valuznnicartem_gmail_com', (req, res) => {
     let x = req.query.x;
     let y = req.query.y;
     
+    // ПРИНУДИТЕЛЬНО устанавливаем Content-Type
+    res.set('Content-Type', 'text/plain');
+    
     const isValidNatural = (n) => {
         const num = Number(n);
         return Number.isInteger(num) && num > 0 && !isNaN(num);
